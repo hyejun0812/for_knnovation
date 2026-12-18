@@ -573,7 +573,7 @@ button, input { font: inherit; }
 .mu-chips { display: flex; gap: 6px; overflow-x: auto; padding: 16px 0 12px; margin-right: -16px; border-bottom: 1px solid #e8e8ea; }
 .mu-chips span { flex: none; padding: 8px 14px; border-radius: 20px; font-size: 16px; white-space: nowrap; }
 .mu-chips .on { background: #2f7bf5; color: #fff; font-weight: 600; }
-.mu-list { position: absolute; left: 0; right: 0; top: calc(var(--sb) + 130px); bottom: 0; overflow-y: auto; padding: 4px 0 190px; }
+.mu-list { position: absolute; left: 0; right: 0; top: calc(var(--sb) + 130px); bottom: 0; overflow-y: auto; padding: 4px 0 120px; }
 .mu-row { display: flex; align-items: center; gap: 14px; padding: 0 0 0 16px; }
 .mu-row img { width: 56px; height: 56px; border-radius: 6px; flex: none; object-fit: cover; margin: 10px 0; }
 .mu-row img.ar { border-radius: 50%; }
@@ -1676,7 +1676,6 @@ function musicScreen() {
       <div class="mu-chips"><span class="on">인기 검색 결과</span><span>아티스트</span><span>앨범</span><span>노래</span><span>플레이리스트</span><span>라디오 방송국</span></div>
     </div>
     <div class="mu-list">${MU_LIST.map(([k, t, sub, ar]) => `<div class="mu-row"><img src="${MU_ART[k]}" alt=""${ar ? ' class="ar"' : ''}><div class="tx"><div><b>${t}</b><small>${sub}</small></div><span class="${ar ? 'go' : 'more'}">${ar ? go : more}</span></div></div>`).join('')}</div>
-    <div class="mu-mini"><img src="${MU_ART.ttuk}" alt=""><div class="t"><b>뚝딱 (HUIXKINO)</b><small>Knnovation</small></div><button type="button" id="muplay" aria-label="재생">${'<svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>'}</button></div>
     <div class="mu-tabs">
       <span>${'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3 2.5 11h2.5v9.5h5.5v-6h3v6H19V11h2.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>'}홈</span>
       <span>${I('<circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>', 26, 2)}라디오</span>
@@ -1687,8 +1686,6 @@ function musicScreen() {
 }
 musicScreen.bind = root => {
   root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeApp));
-  const p = $('muplay'); let on = false;
-  p.addEventListener('click', () => { on = !on; p.innerHTML = on ? '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>' : '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>'; });
 };
 
 // ---- 메모 ----
