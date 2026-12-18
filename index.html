@@ -1941,7 +1941,7 @@ const NOTES = [
   { d: '2026-06-16', ds: '2026.06.16.', t: '제목 없는 노트', b: '너무나 정열적이어서 주인 없는 괴테의 친필 원고 같았어' },
   { d: '2026-06-11', ds: '2026.06.11.', t: '제발이라는 감정', b: '' },
 ];
-const NT_TODO = { d: '2026-12-27', ds: '2026.12.27.', t: '오늘 할 일...', todo: 1 };
+const NT_TODO = { d: '2026-12-27', ds: '2026.12.27.', t: '강형구 사랑해!', todo: 1 };
 const ntAll = () => [NT_TODO, ...NOTES].map((n, i) => ({ ...n, i })).sort((a, b) => b.d.localeCompare(a.d) || a.i - b.i);
 const ntLong = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
 const NT_BACK = `<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>`;
@@ -1998,7 +1998,10 @@ notesScreen.bind = root => {
   root.querySelectorAll('.nt > .nt-nav [data-tolist]').forEach(b => b.addEventListener('click', showList));
   ls.addEventListener('click', e => {
     const r = e.target.closest('[data-n]'); if (!r) return;
-    if (r.dataset.n === 'todo') { ls.classList.remove('on'); return; }
+    if (r.dataset.n === 'todo') {
+      root.querySelector('.ck').classList.add('mark'); $('ntpen').classList.add('on'); $('ntpen').classList.remove('nudge'); $('ntpen').setAttribute('aria-pressed', true); setPenSeen();
+      ls.classList.remove('on'); return;
+    }
     rd.innerHTML = ntNoteHTML(NOTES[+r.dataset.n]); rd.classList.add('on');
   });
   rd.addEventListener('click', e => { if (e.target.closest('[data-tolist]')) rd.classList.remove('on'); });
