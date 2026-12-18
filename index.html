@@ -1436,6 +1436,7 @@ function calEvents(y, m, d) {
   }
   if (d === 25) ev.unshift({ all: 1, t: '월급날 💸', c: 'me' });
   if (hol) ev.unshift({ all: 1, t: hol, c: 'due' });
+  if (m === 0 && d === 24) ev.unshift({ all: 1, t: 'KINOVEL🫶', c: 'pt' });
   if (d === last && wd !== 0 && wd !== 6 && !hol) add('18:00', '18:30', '월말 경비 정산 마감', 'due');
   return ev.sort((a, b) => (a.all ? -1 : b.all ? 1 : a.s.localeCompare(b.s)));
 }
