@@ -893,11 +893,11 @@ const YEAR_MIN = 1960, YEAR_MAX = 2015, YEAR_DEF = 1998;
 
 // ---- 언어: 설정 → 일반 → 언어 및 지역에서 고름 (ko 한국어 / en 영어 / ja 일본어). 바꾸면 페이지를 다시 불러옴 ----
 const LANGS = ['ko', 'en', 'ja'];
-// 설정에서 고른 언어가 없으면 브라우저 언어로 시작 (일본어 → ja, 영어 → en, 그 밖에는 한국어)
+// 설정에서 고른 언어가 없으면 브라우저 언어로 시작 (한국어 → ko, 일본어 → ja, 그 밖에는 영어)
 let LANG = (() => {
   try { const v = localStorage.getItem('lang'); if (LANGS.includes(v)) return v; } catch (e) {}
   const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-  return nav.startsWith('ja') ? 'ja' : nav.startsWith('en') ? 'en' : 'ko';
+  return nav.startsWith('ko') ? 'ko' : nav.startsWith('ja') ? 'ja' : 'en';
 })();
 const L = (ko, en, ja) => LANG === 'en' ? en : LANG === 'ja' ? ja : ko;
 document.documentElement.lang = LANG;
