@@ -896,10 +896,10 @@ const app = id => `<button type="button" class="a" data-app="${id}">${icon(id)}$
 $('grid').innerHTML = GRID.map(app).join('');
 $('dk').innerHTML = DOCK.map(app).join('');
 
-function toast(t) {
+function toast(t, ms = 1600) {
   document.querySelectorAll('.toast').forEach(e => e.remove());
   const d = document.createElement('div'); d.className = 'toast'; d.textContent = t;
-  $('ph').appendChild(d); setTimeout(() => d.remove(), 1600);
+  $('ph').appendChild(d); setTimeout(() => d.remove(), ms);
 }
 
 // ---- 앱 열기/닫기 ----
@@ -2090,6 +2090,13 @@ function kkPostCall() {
   else { BADGE.kk = 1; $('dk').innerHTML = DOCK.map(app).join(''); }
 }
 let kk = { heart: 0, ts: [] }, kkRoom = 'heart';
+// 통화 후 키노의 카톡을 확인하면 ChatGPT 안내 (한 번만)
+function gptHint() {
+  try { if (localStorage.getItem('gptHint') === '1') return; } catch (e) {}
+  if (!(kk.post && curApp === 'kk' && kkRoom === 'heart' && $('ktr') && !$('ktr').hidden)) return;
+  try { localStorage.setItem('gptHint', '1'); } catch (e) {}
+  setTimeout(() => toast('홈 화면의 ChatGPT를 확인해주세요!', 3200), 1500);
+}
 function kkLoad() {
   try {
     const v = JSON.parse(localStorage.getItem('kk4'));
@@ -2108,6 +2115,7 @@ const kkLast = (id = kkRoom) => { const m = kkMsgs(id).filter(x => !x.day); retu
 let kkGen = 0, kkDraft = '', kkShown = 0;
 function kkRender() {
   const body = $('krbody'); if (!body) return;
+  setTimeout(gptHint, 0);
   const r = ROOMS[kkRoom], m = kkMsgs();
   $('krname').textContent = r.name;
   const lastThem = m.map(x => x.who).lastIndexOf('them');
@@ -2431,7 +2439,7 @@ document.addEventListener('keydown', e => {
 
 $('reset').addEventListener('click', () => {
   forget(); person = null;
-  kk = { heart: 0, ts: [] }; kkSave(); try { localStorage.removeItem('penSeen'); localStorage.removeItem('callDone2'); localStorage.removeItem('calls1'); localStorage.removeItem('ai2'); localStorage.removeItem('mailRead'); } catch (e) {} BADGE.kk = 1; mailBadge(); $('dk').innerHTML = DOCK.map(app).join('');
+  kk = { heart: 0, ts: [] }; kkSave(); try { localStorage.removeItem('penSeen'); localStorage.removeItem('callDone2'); localStorage.removeItem('calls1'); localStorage.removeItem('ai2'); localStorage.removeItem('mailRead'); localStorage.removeItem('gptHint'); } catch (e) {} BADGE.kk = 1; mailBadge(); $('dk').innerHTML = DOCK.map(app).join('');
   $('f-first').value = '';
   lock();
   openSheet();
