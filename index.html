@@ -562,42 +562,6 @@ button, input { font: inherit; }
 .ai-send.ready .arw { display: block; }
 .ai-send.ready .wave { display: none; }
 
-/* 날씨 (키노 버전) */
-.we { position: absolute; inset: 0; color: #fff; background: linear-gradient(180deg, #6f7fd8 0%, #9d8de0 38%, #d8a3c9 78%, #f0c0c0 100%); overflow-y: auto; }
-.we-shade { position: sticky; top: 0; z-index: 2; height: var(--sb); margin-bottom: calc(-1 * var(--sb)); background: rgba(111,127,216,.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.we-in { padding: calc(var(--sb) + 26px) 16px 60px; }
-.we-top { text-align: center; text-shadow: 0 1px 6px rgba(60,40,110,.25); }
-.we-top .loc { font-size: 30px; font-weight: 500; }
-.we-top .sub { font-size: 13px; opacity: .85; margin-top: 2px; }
-.we-top .tmp { font-size: 96px; font-weight: 200; line-height: 1; margin: 2px 0 0 18px; }
-.we-top .cd { font-size: 20px; font-weight: 500; opacity: .95; }
-.we-top .hl { font-size: 18px; font-weight: 500; margin-top: 2px; }
-.we-card { margin-top: 14px; border-radius: 16px; background: rgba(70,55,140,.22); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 12px 14px; }
-.we-card .cap { font-size: 12px; font-weight: 600; opacity: .7; display: flex; align-items: center; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.2); margin-bottom: 10px; text-transform: none; }
-.we-msg { font-size: 15px; line-height: 1.45; }
-.we-hours { display: flex; gap: 18px; overflow-x: auto; }
-.we-hours div { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
-.we-hours small { font-size: 13px; opacity: .9; }
-.we-hours b { font-size: 18px; font-weight: 500; }
-.we-dday { display: flex; align-items: center; gap: 14px; }
-.we-dday .big { font-size: 34px; font-weight: 700; letter-spacing: -.02em; flex: none; }
-.we-dday .t { font-size: 14px; line-height: 1.45; }
-.we-dday .t b { display: block; font-size: 16px; }
-.we-days div.r { display: grid; grid-template-columns: 54px 28px 38px 1fr 38px; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.15); font-size: 16px; font-weight: 500; }
-.we-days div.r:first-child { border-top: 0; }
-.we-days div.r.bd { background: rgba(255,255,255,.14); border-radius: 10px; margin: 2px -6px; padding: 9px 6px; }
-.we-days .lo { opacity: .65; text-align: right; }
-.we-days .bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.18); position: relative; }
-.we-days .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #9fd3ff, #ffd36b); }
-.we-days .note { grid-column: 1 / -1; font-size: 12px; opacity: .9; margin-top: -2px; }
-.we-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-.we-tiles .we-card { margin: 0; min-height: 132px; display: flex; flex-direction: column; }
-.we-tiles .v { font-size: 26px; font-weight: 500; line-height: 1.15; }
-.we-tiles .d { font-size: 13px; line-height: 1.4; opacity: .9; margin-top: auto; }
-.we-meter { height: 5px; border-radius: 3px; margin: 8px 0; background: linear-gradient(90deg, #7ad0ff, #b38cff, #ff8fc7); position: relative; }
-.we-meter i { position: absolute; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid rgba(60,40,110,.4); transform: translateX(-50%); }
-.we-foot { text-align: center; font-size: 12px; opacity: .7; margin-top: 18px; }
-
 /* passcode */
 #ps { position: absolute; inset: 0; z-index: 40; background: rgba(20,16,30,.35); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); display: flex; flex-direction: column; align-items: center; }
 #ps .title { margin-top: 120px; font-size: 20px; }
@@ -794,7 +758,7 @@ const APPS = {
   kk:       { name: '카카오톡',  bg: 'background:#fee500', g: '<svg width="38" height="35" viewBox="0 0 22 20"><path d="M11 1C5.5 1 1 4.5 1 8.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6 4.1-2.7c.7.1 1.4.2 2.2.2 5.5 0 10-3.5 10-7.7S16.5 1 11 1z" fill="#3c1e1e"/></svg>' },
   music:    { name: '음악',      bg: G('#ff6a7f', '#fb2f4b'), g: W('<path d="M24 5v16.5a4 4 0 1 1-2-3.4V10l-9 2v12a4 4 0 1 1-2-3.4V8z"/>') },
 };
-const GRID = ['facetime', 'cal', 'photos', 'camera', 'mail', 'ai', 'maps', 'weather', 'reminders', 'notes'];
+const GRID = ['facetime', 'cal', 'photos', 'camera', 'mail', 'ai', 'maps', 'reminders', 'notes'];
 const DOCK = ['phone', 'safari', 'kk', 'music'];
 const BADGE = { mail: 12, kk: 1 };
 
@@ -814,7 +778,7 @@ function toast(t) {
 }
 
 // ---- 앱 열기/닫기 ----
-const SCREENS = { notes: notesScreen, kk: kkScreen, photos: photosScreen, camera: camScreen, safari: safariScreen, maps: mapScreen, phone: phoneScreen, cal: calScreen, ai: aiScreen, weather: weatherScreen };
+const SCREENS = { notes: notesScreen, kk: kkScreen, photos: photosScreen, camera: camScreen, safari: safariScreen, maps: mapScreen, phone: phoneScreen, cal: calScreen, ai: aiScreen };
 let curApp = null;
 function openApp(id, el, force) {
   if (!SCREENS[id]) return toast(APPS[id].name + ' 앱은 다음 단계에서 만들어요');
@@ -1653,47 +1617,6 @@ aiScreen.bind = root => {
     aiNext(gen);
   });
 };
-
-// ---- 날씨: 지금 날씨 + 키노 생일(1월 27일)까지 D-day, 생일 예보와 키노 맞춤 지수 ----
-function weatherScreen() {
-  const now = new Date(), H = now.getHours();
-  const SUN = '☀️', MOON = '🌙', CLOUD = '⛅';
-  const icon = h => (h >= 7 && h < 18 ? SUN : MOON);
-  const hourly = Array.from({ length: 10 }, (_, i) => {
-    const h = (H + i) % 24, t = Math.round(-6 + 4 * Math.sin((h - 8) / 24 * Math.PI * 2) + (i > 6 ? -1 : 0));
-    return `<div><small>${i ? (h < 12 ? '오전 ' : '오후 ') + (h % 12 || 12) + '시' : '지금'}</small>${i === 3 ? CLOUD : icon(h)}<b>${i ? t : -6}°</b></div>`;
-  }).join('');
-  // 다음 1월 27일까지 남은 날
-  let bd = new Date(now.getFullYear(), 0, 27);
-  const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if (bd < today0) bd = new Date(now.getFullYear() + 1, 0, 27);
-  const dd = Math.round((bd - today0) / 864e5);
-  const days = Array.from({ length: 10 }, (_, i) => {
-    const d = new Date(today0); d.setDate(d.getDate() + i);
-    const isBd = d.getMonth() === 0 && d.getDate() === 27, isEve = d.getMonth() === 0 && d.getDate() === 26;
-    const lo = -9 + Math.round(Math.sin(i * 1.7) * 3), hi = lo + 7 + (i % 3);
-    const name = i === 0 ? '오늘' : '일월화수목금토'[d.getDay()];
-    const ic = isBd || isEve ? SUN : ['☀️', '⛅', '☀️', '🌨️', '⛅'][i % 5];
-    return `<div class="r${isBd ? ' bd' : ''}"><span>${isBd ? '🎂' : name}</span><span>${ic}</span><span class="lo">${lo}°</span><span class="bar"><i style="left:${(lo + 14) * 4}%;right:${100 - (hi + 14) * 4}%"></i></span><span>${hi}°</span>${isBd ? '<span class="note">키노 생일 · 하루 종일 맑고 포근한 마음</span>' : isEve ? '<span class="note">생일 전날 · 인생네컷 찍기 좋은 날 📸</span>' : ''}</div>`;
-  }).join('');
-  return `<div class="we"><div class="we-shade"></div><div class="we-in">
-    <div class="we-top"><div class="loc">자양동</div><div class="sub">포토콤마 뚝섬유원지점 근처</div><div class="tmp">-6°</div><div class="cd">맑음</div><div class="hl">최고:-1° 최저:-9°</div></div>
-    <div class="we-card"><div class="cap">🦁 오늘의 한마디</div><div class="we-msg">바람이 차가워요. 꾸앙이처럼 사자 모자 하나 쓰고 나가면 딱 좋은 날씨예요.</div></div>
-    <div class="we-card"><div class="cap">🕒 시간별 일기예보</div><div class="we-hours">${hourly}</div></div>
-    <div class="we-card"><div class="we-dday"><span class="big">${dd ? 'D-' + dd : 'D-DAY'}</span><span class="t"><b>${dd ? '키노 생일까지' : '오늘은 키노 생일이에요! 🎉'}</b>1월 27일 예보: 맑음 ☀️<br>생일을 축하하기 딱 좋은 날씨</span></div></div>
-    <div class="we-card"><div class="cap">📅 10일간의 일기예보</div><div class="we-days">${days}</div></div>
-    <div class="we-tiles">
-      <div class="we-card"><div class="cap">💜 설렘 지수</div><div class="v">27</div><div class="we-meter"><i style="left:96%"></i></div><div class="d">매우 높음. 생일이 다가올수록 계속 올라가요.</div></div>
-      <div class="we-card"><div class="cap">🌡️ 체감 온도</div><div class="v">36.5°</div><div class="d">실제 기온은 -6°지만 키노 생각하면 따뜻해요.</div></div>
-      <div class="we-card"><div class="cap">🐈‍⬛ 바람</div><div class="v">꾸앙이 바람</div><div class="d">풀숲 쪽에서 살랑살랑 3m/s</div></div>
-      <div class="we-card"><div class="cap">👀 가시거리</div><div class="v">아주 맑음</div><div class="d">멀리서도 키노가 잘 보일 만큼 맑아요.</div></div>
-      <div class="we-card"><div class="cap">💧 습도</div><div class="v">100%</div><div class="d">보고 싶은 마음이 꽉 찼어요.</div></div>
-      <div class="we-card"><div class="cap">🌅 일출</div><div class="v">오전 7:47</div><div class="d">1월 27일은 자정부터 생일 시작 🎂</div></div>
-    </div>
-    <div class="we-foot">자양동 날씨 · 키노 생일 특보</div>
-  </div></div>`;
-}
-weatherScreen.bg = '#6f7fd8';
 
 // ---- 메모 ----
 function loadChecks() { try { return JSON.parse(localStorage.getItem('todo')) || []; } catch (e) { return []; } }
