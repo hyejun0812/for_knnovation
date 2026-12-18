@@ -1407,7 +1407,8 @@ function calEvents(y, m, d) {
   const hol = krHoliday(y, m, d);
   // 1월 26일은 비워 두고, 27일은 형구 생일 (키노가 물어본 날)
   if (m === 0 && d === 26) return hol ? [{ all: 1, t: hol, c: 'due' }] : [];
-  if (m === 0 && d === 27) return [{ all: 1, t: '형구 생일🤍', c: 'me' }].concat(hol ? [{ all: 1, t: hol, c: 'due' }] : []);
+  if (m === 0 && d === 24) return [{ all: 1, t: 'KINOVEL🫶', c: 'pt' }];
+  if (m === 0 && d === 27) return [{ all: 1, t: '형구 생일🤍', c: 'pt' }].concat(hol ? [{ all: 1, t: hol, c: 'due' }] : []);
   const r = k => calRand(y, m, d, k), ev = [];
   const add = (s, e, t, c, loc) => ev.push({ s, e, t, c, loc });
   if (wd === 0 || wd === 6 || hol) {
@@ -1436,7 +1437,6 @@ function calEvents(y, m, d) {
   }
   if (d === 25) ev.unshift({ all: 1, t: '월급날 💸', c: 'me' });
   if (hol) ev.unshift({ all: 1, t: hol, c: 'due' });
-  if (m === 0 && d === 24) ev.unshift({ all: 1, t: 'KINOVEL🫶', c: 'pt' });
   if (d === last && wd !== 0 && wd !== 6 && !hol) add('18:00', '18:30', '월말 경비 정산 마감', 'due');
   return ev.sort((a, b) => (a.all ? -1 : b.all ? 1 : a.s.localeCompare(b.s)));
 }
