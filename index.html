@@ -50,9 +50,12 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 button, input { font: inherit; }
-.fit { width: calc(402px * var(--k, 1)); height: calc(874px * var(--k, 1)); flex: none; }
+.fit { width: calc(402px * var(--k, 1)); height: calc(var(--h, 874px) * var(--k, 1)); flex: none; }
+body.m { padding: 0; }
+body.m #ph { border-radius: 0; box-shadow: none; }
+body.m .outside { margin-top: 6px; }
 #ph {
-  position: relative; width: 402px; height: 874px; transform: scale(var(--k, 1)); transform-origin: 0 0;
+  position: relative; width: 402px; height: var(--h, 874px); transform: scale(var(--k, 1)); transform-origin: 0 0;
   border-radius: 56px; overflow: hidden; color: var(--ink);
   box-shadow: 0 0 0 11px #1b1b1d, 0 0 0 13px #3a3a3e, 0 30px 80px rgba(0,0,0,.4);
   user-select: none; -webkit-user-select: none;
@@ -91,9 +94,9 @@ button, input { font: inherit; }
 .nf .txt { flex: 1; min-width: 0; }
 .nf small { opacity: .7; float: right; font-size: 12px; }
 .nf .msg { word-break: keep-all; overflow-wrap: anywhere; }
-.lb { position: absolute; top: 782px; width: 50px; height: 50px; border-radius: 50%; background: var(--glass-dark); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; }
+.lb { position: absolute; top: calc(782px - 874px + var(--h, 874px)); width: 50px; height: 50px; border-radius: 50%; background: var(--glass-dark); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; }
 .lb.l { left: 43px; } .lb.r { right: 43px; }
-.hn { position: absolute; top: 830px; width: 100%; font-size: 12px; opacity: .6; }
+.hn { position: absolute; top: calc(830px - 874px + var(--h, 874px)); width: 100%; font-size: 12px; opacity: .6; }
 
 /* home */
 #hm { position: absolute; inset: 0; }
@@ -121,8 +124,8 @@ button, input { font: inherit; }
 .cal { width: 100%; height: 100%; background: #fff; display: flex; flex-direction: column; align-items: center; color: #000; padding-top: 5px; }
 .cal em { font-style: normal; font-size: 10px; font-weight: 600; color: var(--red); line-height: 12px; }
 .cal b { font-size: 34px; font-weight: 400; line-height: 40px; }
-.search { position: absolute; top: 704px; left: 50%; transform: translateX(-50%); height: 29px; padding: 0 16px; border-radius: 15px; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; }
-#dk { position: absolute; left: 15px; top: 752px; width: 372px; height: 94px; border-radius: 36px; background: var(--glass); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+.search { position: absolute; top: calc(704px - 874px + var(--h, 874px)); left: 50%; transform: translateX(-50%); height: 29px; padding: 0 16px; border-radius: 15px; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; }
+#dk { position: absolute; left: 15px; top: calc(752px - 874px + var(--h, 874px)); width: 372px; height: 94px; border-radius: 36px; background: var(--glass); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
 #dk .a { width: 60px; }
 #dk .al { display: none; }
 #dk .bd { left: 44px; }
@@ -259,7 +262,7 @@ button, input { font: inherit; }
 #ph.cam #sb { visibility: hidden; }
 .cam { position: absolute; inset: 0; background: #000; color: #fff; }
 .cam-dot { position: absolute; top: 25px; left: 272px; width: 8px; height: 8px; border-radius: 50%; background: #30d158; }
-.cam-view { position: absolute; left: 0; right: 0; top: 61px; height: 715px; overflow: hidden; background: #222; }
+.cam-view { position: absolute; left: 0; right: 0; top: 61px; bottom: 98px; overflow: hidden; background: #222; }
 .cam-view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cam-grid { position: absolute; inset: 0; pointer-events: none;
   background:
@@ -267,10 +270,10 @@ button, input { font: inherit; }
     linear-gradient(to bottom, transparent calc(33.333% - .5px), rgba(255,255,255,.5) 0 calc(33.333% + .5px), transparent 0 calc(66.666% - .5px), rgba(255,255,255,.5) 0 calc(66.666% + .5px), transparent 0); }
 .cam-time { position: absolute; top: 19px; left: 50%; transform: translateX(-50%); background: #ff3b30; color: #fff; border-radius: 6px; padding: 3px 9px; font: 500 21px/1.25 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .5px; font-variant-numeric: tabular-nums; transition: opacity .2s; }
 .cam-time.off { opacity: 0; }
-.cam-zoom { position: absolute; top: 547px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 1px; font-size: 15px; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.cam-zoom { position: absolute; top: calc(547px - 874px + var(--h, 874px)); left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 1px; font-size: 15px; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
 .cam-zoom span { width: 39px; height: 38px; display: grid; place-items: center; }
 .cam-zoom .on { border-radius: 50%; background: rgba(50,50,48,.72); color: #ffd60a; text-shadow: none; }
-.cam-ctl { position: absolute; top: 658px; left: 31px; right: 31px; height: 0; }
+.cam-ctl { position: absolute; top: calc(658px - 874px + var(--h, 874px)); left: 31px; right: 31px; height: 0; }
 .cam-ctl button { position: absolute; top: 0; transform: translateY(-50%); border: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
 .cam-pause { left: 0; width: 54px; height: 54px; background: rgba(60,60,58,.8); }
 .cam-rec { left: 50%; margin-left: -39px; width: 78px; height: 78px; background: rgba(70,70,66,.85); }
@@ -367,7 +370,7 @@ button, input { font: inherit; }
 .cs.bye { opacity: 0; }
 .cs-time { position: absolute; top: 113px; left: 0; right: 0; text-align: center; font-size: 22px; font-weight: 500; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
 .cs-name { position: absolute; top: 138px; left: 16px; right: 16px; text-align: center; font-size: 36px; font-weight: 700; letter-spacing: -.01em; }
-.cs-btns { position: absolute; left: 41px; right: 41px; top: 590px; display: grid; grid-template-columns: repeat(3, 79px); justify-content: space-between; row-gap: 16px; transition: opacity .3s; }
+.cs-btns { position: absolute; left: 41px; right: 41px; top: calc(590px - 874px + var(--h, 874px)); display: grid; grid-template-columns: repeat(3, 79px); justify-content: space-between; row-gap: 16px; transition: opacity .3s; }
 .cs.ending .cs-btns { opacity: .45; pointer-events: none; }
 .cs-b { display: flex; flex-direction: column; align-items: center; gap: 13px; font-size: 15px; background: none; border: 0; padding: 0; color: #fff; cursor: pointer; }
 .cs-b i { width: 79px; height: 79px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.38); transition: background .15s, color .15s; color: #fff; }
@@ -841,8 +844,18 @@ const $ = id => document.getElementById(id);
 
 // 폰 크기를 화면에 맞춤
 function fit() {
-  const k = Math.min(1, (innerWidth - 40) / 428, (innerHeight - 90) / 900);
-  document.documentElement.style.setProperty('--k', Math.max(.4, k));
+  const st = document.documentElement.style, mob = innerWidth < 560;
+  document.body.classList.toggle('m', mob);
+  let k, h = 874;
+  if (mob) {
+    // 휴대폰: 테두리 없이 화면을 꽉 채움 (아래 '이름 다시 입력' 자리만 남김)
+    const avail = innerHeight - 28;
+    k = innerWidth / 402; h = Math.min(874, avail / k);
+    if (h < 690) { h = 690; k = avail / 690; }
+  } else {
+    k = Math.max(.4, Math.min(1.35, (innerWidth - 40) / 428, (innerHeight - 90) / 900));
+  }
+  st.setProperty('--k', k); st.setProperty('--h', h + 'px');
 }
 fit(); addEventListener('resize', fit);
 
@@ -885,7 +898,7 @@ const APPS = {
 };
 const GRID = ['cal', 'photos', 'camera', 'mail', 'ai', 'safari', 'maps', 'notes'];
 const DOCK = ['phone', 'safari', 'kk', 'music'];
-const BADGE = { mail: 12, kk: 1 };
+const BADGE = { mail: 2, kk: 1 };
 
 function icon(id) {
   if (id === 'cal') { const d = new Date(); return `<div class="ico"><div class="cal"><em>${DAYS[d.getDay()]}요일</em><b>${d.getDate()}</b></div></div>`; }
@@ -1425,7 +1438,7 @@ mapScreen.bind = root => {
   let tx = 0, ty = 0, sc = 1;
   const SMIN = .7, SMAX = 3;
   const set = (x, y, anim) => {
-    tx = Math.min(0, Math.max(402 - MAP_W * sc, x)); ty = Math.min(0, Math.max(874 - MAP_H * sc, y));
+    tx = Math.min(0, Math.max(402 - MAP_W * sc, x)); ty = Math.min(0, Math.max($('ph').offsetHeight - MAP_H * sc, y));
     box.classList.toggle('anim', !!anim); svg.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
     svg.style.setProperty('--iz', 1 / sc);   // 글씨와 핀은 확대해도 같은 크기
   };
@@ -1818,27 +1831,27 @@ const MAIL_INV = { date: '2027년 1월 26일(화) ~ 27일(수)', place: '포토�
 const MAILS = [
   { id: 'inv1', from: '꾸앙이', av: '🐾', c: '#ffb38a', time: '오후 1:27', subj: '🎉 꾸앙이 생일파티에 초대합니다! (DAY ver.)', inv: 'day',
     body: nm => `${nm} 안냥! 🐾\n꾸앙이 생일파티 초대장 보내드린다냥.\n날짜랑 장소 확인하고 꼭 와야 한다냥!\n\n마니 와죠!!` },
-  { id: 'm3', from: '디자인팀', c: '#5e5ce6', time: '오전 8:12', subj: '[회의록] 디자인 팀 미팅 안건 공유',
+  { id: 'm3', read: 1, from: '디자인팀', c: '#5e5ce6', time: '오전 8:12', subj: '[회의록] 디자인 팀 미팅 안건 공유',
     body: () => `안녕하세요, 디자인팀입니다.\n오늘 10:30 회의실 A에서 진행되는 미팅 안건 공유드립니다.\n\n1) 연말 프로젝트 리뷰\n2) 내년 1분기 일정 조율\n3) 기타 공유 사항\n\n회의 전에 한 번씩 확인 부탁드립니다.` },
-  { id: 'm4', from: '택배 알림', c: '#ff9f0a', time: '오전 7:30', subj: '주문하신 상품이 배송 출발했어요',
+  { id: 'm4', read: 1, from: '택배 알림', c: '#ff9f0a', time: '오전 7:30', subj: '주문하신 상품이 배송 출발했어요',
     body: () => `주문하신 상품이 배송을 시작했어요.\n\n상품: 랑데뷰 용지 A4 외 1건\n도착 예정: 오늘 (18시 ~ 21시)\n\n배송 상황은 주문 내역에서 확인할 수 있어요.` },
   { id: 'inv2', from: '꾸앙이', av: '🐾', c: '#ffb38a', time: '오전 1:27', subj: '🎸 꾸앙이 생일파티 초대장 (NIGHT ver.)', inv: 'night',
     body: nm => `${nm} NIGHT ver. 초대장도 만들었다냥 🎸\n날짜랑 장소는 똑같다냥!\n\nROCK 할 준비 됐냥? 마니 와죠!!` },
-  { id: 'm5', from: '꾸앙이', av: '🐾', c: '#ffb38a', time: '어제', subj: '선물은 츄르면 된다냥',
+  { id: 'm5', read: 1, from: '꾸앙이', av: '🐾', c: '#ffb38a', time: '어제', subj: '선물은 츄르면 된다냥',
     body: () => `참고로 선물은 츄르면 충분하다냥.\n형구한테는 비밀이다냥 🤫` },
-  { id: 'm6', from: '신한카드', c: '#30b0c7', time: '어제', subj: '12월 카드 이용대금 명세서',
+  { id: 'm6', read: 1, from: '신한카드', c: '#30b0c7', time: '어제', subj: '12월 카드 이용대금 명세서',
     body: () => `고객님의 12월 이용대금 명세서를 보내드립니다.\n\n결제 예정일: 12월 25일\n자세한 내역은 앱에서 확인하실 수 있습니다.` },
-  { id: 'm7', from: '인사팀', c: '#34c759', time: '어제', subj: '[안내] 연말정산 간소화 자료 제출 일정',
+  { id: 'm7', read: 1, from: '인사팀', c: '#34c759', time: '어제', subj: '[안내] 연말정산 간소화 자료 제출 일정',
     body: () => `임직원 여러분 안녕하세요.\n올해 연말정산 간소화 자료 제출 일정을 안내드립니다.\n\n제출 기간: 1월 15일 ~ 1월 24일\n제출 방법: 사내 포털 > 연말정산\n\n기한 내 제출 부탁드립니다.` },
-  { id: 'm8', from: '동네 꽃집', c: '#ff6482', time: '수요일', subj: '예약하신 꽃다발 픽업 안내 (1/26)',
+  { id: 'm8', read: 1, from: '동네 꽃집', c: '#ff6482', time: '수요일', subj: '예약하신 꽃다발 픽업 안내 (1/26)',
     body: () => `예약해 주셔서 감사합니다 💐\n\n픽업일: 1월 26일\n리본 문구 요청 반영\n\n방문 전 연락 주시면 미리 준비해 둘게요.` },
-  { id: 'm9', from: '인쇄소', c: '#8e8e93', time: '수요일', subj: 'Re: 제본 견적 문의 답변드립니다',
+  { id: 'm9', read: 1, from: '인쇄소', c: '#8e8e93', time: '수요일', subj: 'Re: 제본 견적 문의 답변드립니다',
     body: () => `문의 주신 제본 견적 안내드립니다.\n\n용지: 랑데뷰 (고객님 지참)\n제본: 무선 제본\n수량: 2부\n\n작업 기간은 접수 후 2~3일 소요됩니다.` },
-  { id: 'm10', from: '필름 현상소', c: '#bf5af2', time: '화요일', subj: '필름 스캔 완료 안내',
+  { id: 'm10', read: 1, from: '필름 현상소', c: '#bf5af2', time: '화요일', subj: '필름 스캔 완료 안내',
     body: () => `맡기신 필름 2롤 스캔이 완료되었습니다.\n다운로드 링크는 7일간 유지됩니다.` },
-  { id: 'm11', from: '주간 디자인 레터', c: '#ff453a', time: '화요일', subj: '#48 올해의 타이포그래피 트렌드',
+  { id: 'm11', read: 1, from: '주간 디자인 레터', c: '#ff453a', time: '화요일', subj: '#48 올해의 타이포그래피 트렌드',
     body: () => `이번 주 디자인 레터는 올해 가장 많이 보인 타이포그래피 트렌드를 정리했어요.\n\n• 두꺼운 세리프의 귀환\n• 손글씨 느낌의 디스플레이 폰트\n• 넉넉한 자간` },
-  { id: 'm12', from: '저장 공간 알림', c: '#0a84ff', time: '월요일', subj: '저장 공간이 거의 다 찼습니다',
+  { id: 'm12', read: 1, from: '저장 공간 알림', c: '#0a84ff', time: '월요일', subj: '저장 공간이 거의 다 찼습니다',
     body: () => `사용 가능한 저장 공간이 5% 미만입니다.\n사진과 동영상이 백업되지 않을 수 있어요.` },
   { id: 'r2', from: '디자인팀', c: '#5e5ce6', time: '12. 11.', subj: '연말 회식 장소 투표', read: 1,
     body: () => `연말 회식 장소 투표 부탁드립니다!\n금요일까지 사내 메신저 투표로 참여해 주세요.` },
